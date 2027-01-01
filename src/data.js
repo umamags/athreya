@@ -1,97 +1,150 @@
-// Content gathered 2026-12-24 from the live Wix site
-// (vaatreya.wixsite.com/sound-design-portfol) and the YouTube playlist
-// "My Sound Design Portfolio". Items marked DRAFT are placeholders inferred
-// from credits / typical services — confirm with Athreya before publishing.
+// Final content — Athreya's answers, about text and posters supplied
+// 2026-12-28 / 2027-01-01 (updates/ folder), plus his Wix site and
+// YouTube playlist gathered 2026-12-24.
+import portrait from './assets/aatreya-portrait.jpg'
+import posterRajathe from './assets/poster-rajathe.jpg'
+import posterPhantom from './assets/poster-phantom.jpg'
+import posterTheanmittai from './assets/poster-theanmittai.jpg'
+import posterNizhalilirundhu from './assets/poster-nizhalilirundhu.jpg'
+import posterGeorgeTown from './assets/poster-george-town-find.jpg'
+import posterNaalaya from './assets/poster-naalaya.jpg'
+import showreelStill from './assets/showreel-raatchasan.jpg'
 
 export const artist = {
-  brand: 'Aatreya Sounds',
+  brand: 'Sounds by Aatreya',
   name: 'Aatreya V',
+  role: 'Sound Editor & Designer',
   tagline: 'Expressions Through Sound',
   subTagline: 'Bringing Life to Visuals',
-  line: 'I design & edit sound that makes stories breathe.',
-  city: 'Chennai, Tamil Nadu',
+  city: 'Chennai, India',
+  experience: '3+ years in sound post-production',
   instagram: 'sounds_by_aatreya',
   instagramUrl: 'https://www.instagram.com/sounds_by_aatreya/',
-  personalInstagram: 'aatreya.v',
+  // Mobile number published on his previous site; he confirmed booking by
+  // mobile / WhatsApp. Email address still to be supplied.
+  phoneDisplay: '+91 94446 33707',
+  phoneHref: 'tel:+919444633707',
+  whatsapp: 'https://wa.me/919444633707',
   youtubePlaylistId: 'PLdZdk7IrdJvOjiJ8oOJp1Z8-YsIFnXvjU',
   youtubePlaylistUrl:
     'https://www.youtube.com/playlist?list=PLdZdk7IrdJvOjiJ8oOJp1Z8-YsIFnXvjU',
-  wixUrl: 'https://vaatreya.wixsite.com/sound-design-portfol',
+  portrait,
+  showreelStill,
+  award: {
+    title: 'IRAA 2025 Finalist',
+    detail:
+      '“Rajathe — A Daughter’s Dream” · Sound Editor: Effects & Ambience for Short Films',
+  },
 }
 
-// DRAFT service list — inferred from on-screen credits (Sound Design,
-// SFX & Mixing, Sound Editing). Prices, durations and exact scope TBD.
+export const about = [
+  'I’m Aatreya, a freelance Sound Editor & Designer based in Chennai, India.',
+  'With 3+ years of experience in sound post-production, I specialise in crafting immersive soundscapes through ambience, Foley, sound effects, and detailed audio layering.',
+  'My approach to sound is driven by storytelling. I believe sound is more than just what we hear; it’s what makes an audience feel, connect, and experience a story.',
+  'From short films and advertisements to independent film projects, I enjoy bringing visuals to life through carefully crafted sound.',
+]
+
+export const audiences = [
+  'Directors',
+  'Production houses',
+  'Producers',
+  'Ad agencies',
+  'YouTubers',
+]
+
+export const languages =
+  'Tamil first — and open to all Indian languages and English.'
+
+// His exact service list. Note: no musical sound design enquiries.
 export const services = [
   {
     id: 'sound-design',
     icon: '◉',
-    title: 'Sound Design for Film',
+    title: 'Sound Designing',
     blurb:
-      'A complete sonic world for your story — ambience, effects and emotion designed scene by scene.',
-    deliverables: ['Short films & features', 'Scene-by-scene design', 'SFX timeline breakdowns'],
-    draft: true,
+      'Immersive soundscapes built scene by scene — ambience, Foley, effects and detailed audio layering that make a story felt, not just heard.',
+    deliverables: ['Ambience & atmospheres', 'Foley', 'Detailed audio layering'],
   },
   {
     id: 'sfx-editing',
     icon: '≋',
-    title: 'SFX & Sound Editing',
+    title: 'Sound Effects Editing',
     blurb:
-      'Precise effects editing that sells every cut — impacts, whooshes, textures and transitions.',
-    deliverables: ['Effects editing', 'Trailer & teaser SFX', 'Re-design of existing scenes'],
-    draft: true,
+      'Precise effects editing that sells every cut — impacts, textures and transitions, synced frame by frame to picture.',
+    deliverables: ['Effects editing & sync', 'SFX timeline breakdowns', 'Trailer & promo effects'],
   },
   {
-    id: 'foley',
-    icon: '♩',
-    title: 'Foley',
-    blurb:
-      'Performed, recorded detail — footsteps, cloth, props — so the picture feels physically real.',
-    deliverables: ['Foley recording', 'Sync to picture', 'Layered with production sound'],
-    draft: true,
-  },
-  {
-    id: 'mixing',
+    id: 'mixing-mastering',
     icon: '♬',
     title: 'Mixing & Mastering',
     blurb:
-      'Dialogue, music and effects balanced into one clear, powerful mix, ready for theatre or phone.',
-    deliverables: ['Stereo mixes', 'Loudness for OTT / YouTube', 'Final master delivery'],
-    draft: true,
-  },
-  {
-    id: 'trailers',
-    icon: '▶',
-    title: 'Trailers & Promos',
-    blurb:
-      'High-energy sound for trailers, teasers and promos that makes people stop scrolling.',
-    deliverables: ['Trailer sound design', 'Promo & ad spots', 'Social cut-downs'],
-    draft: true,
-  },
-  {
-    id: 'mashups',
-    icon: '✦',
-    title: 'Music Mashups & Covers',
-    blurb:
-      'The Zen Sounds side — BGM mashups and cover re-imaginations, from Anirudh to Ilaiyaraaja.',
-    deliverables: ['BGM mashups', 'Cover arrangements', 'YouTube creations'],
-    draft: true,
+      'Dialogue, music and effects balanced into one clear, powerful final mix, delivered ready for theatre, OTT or phone.',
+    deliverables: ['Final mix', 'Mastering & loudness', 'Delivery-ready files'],
   },
 ]
 
-// Real projects from the Wix "Portfolio & Nominations" section + playlist.
-export const portfolio = [
-  { title: 'Nizhalilirundhu Velicham', role: 'SFX', note: 'Dir. Manoj Sivakumar · 2026', tag: 'Short film' },
-  { title: 'IRAA 2025 Finalist', role: 'Nomination', note: 'Portfolio & nominations', tag: 'Recognition' },
-  { title: 'Phantom', role: 'SFX & Mixing', note: 'Dir. Surendher · Raging Bull Film Festival', tag: 'Short film' },
-  { title: 'Theanmittai — தேன்மிட்டாய்', role: 'Sound Design', note: 'Dir. Naveen K J · VND Productions', tag: 'Short film' },
-  { title: 'The George Town 2 — FIND', role: 'Sound Design', note: 'King Bell Films · 1828 Pictures', tag: 'Short film' },
-  { title: 'Naalaya Iyakkunar', role: 'Sound Design', note: 'King Bell Films · 1828 Pictures', tag: 'Short film' },
-  { title: "A Prequel of 'The George Town'", role: 'Sound Design', note: 'King Bell Films · 1828 Pictures', tag: 'Short film' },
-  { title: "Rajathe — A Daughter's Dream", role: 'Sound Design', note: 'Dir. Janani Selvarajam · King Bell Films', tag: 'Short film' },
-  { title: 'Edhukku — Trailer', role: 'Trailer Sound', note: 'Trailer', tag: 'Trailer' },
-  { title: 'Kaali', role: 'Sound Design', note: 'Tamil short film', tag: 'Short film' },
-  { title: 'TIME - 2', role: 'Sound Design', note: 'School life short film · Don Bosco Egmore', tag: 'Short film' },
-  { title: 'Ratsasan Trailer — Sound Re-Design', role: 'Re-design', note: 'Sounds by Aatreya · Zen Sounds', tag: 'Re-design' },
+export const formats = [
+  'Short Films',
+  'Feature Films',
+  'Web Series',
+  'Trailers',
+  'Promos',
+  'Ads',
+]
+
+// Top 6 projects, in Athreya's order, with his links and posters.
+export const flagship = [
+  {
+    title: 'Rajathe — A Daughter’s Dream',
+    role: 'Sound Design',
+    note: 'Dir. Janani Selvarajam · King Bell Films · IRAA 2025 Finalist',
+    poster: posterRajathe,
+    url: 'https://youtu.be/FdTaIvHD92Y',
+  },
+  {
+    title: 'Phantom',
+    role: 'SFX & Mixing',
+    note: 'Dir. Surendher · Raging Bull Film Festival',
+    poster: posterPhantom,
+    url: 'https://youtu.be/536Yj2po_k8',
+  },
+  {
+    title: 'Theanmittai — தேன்மிட்டாய்',
+    role: 'Sound Design',
+    note: 'Dir. Naveen K J · VND Productions',
+    poster: posterTheanmittai,
+    url: 'https://cineflare.net/short-films/theanmittai',
+  },
+  {
+    title: 'Nizhalilirundhu Velicham',
+    role: 'SFX',
+    note: 'Dir. Manoj Sivakumar · 2026',
+    poster: posterNizhalilirundhu,
+    url: 'https://youtu.be/CripyH2lcXg',
+  },
+  {
+    title: 'The George Town — FIND',
+    role: 'Sound Design',
+    note: 'Dir. Janani Selvarajam · King Bell Films · 1828 Pictures',
+    poster: posterGeorgeTown,
+    url: 'https://youtu.be/sRRdAd0ndw4',
+  },
+  {
+    title: 'Naalaya Iyakkunar',
+    role: 'Sound Design',
+    note: 'King Bell Films · 1828 Pictures',
+    poster: posterNaalaya,
+    url: 'https://youtu.be/YMzfHu4ptag',
+  },
+]
+
+export const moreWork = [
+  { title: 'Raatchasan Trailer — Sound Re-Design', note: 'Showreel · Zen Sounds' },
+  { title: "A Prequel of 'The George Town'", note: 'King Bell Films · 1828 Pictures' },
+  { title: 'Edhukku — Trailer', note: 'Trailer sound' },
+  { title: 'Kaali', note: 'Tamil short film' },
+  { title: 'TIME - 2', note: 'School life short film · Don Bosco Egmore' },
+  { title: 'Enna Da Ambi', note: 'Comedy Tamil short film · RND' },
 ]
 
 // The 11 videos in the "My Sound Design Portfolio" playlist, in order.
@@ -109,7 +162,7 @@ export const playlistVideos = [
   'Enna Da Ambi 😄 | Comedy Tamil Short Film | RND',
 ]
 
-// "YouTube Creations" from the Wix home page (Zen Sounds), with real IDs.
+// ZEN SOUNDS — his YouTube creations: sound re-designs, mashups, voice covers.
 export const creations = [
   { id: 'x-3aXJ_HM1I', title: 'I am LOKI | Moonu X Maahan | A Zen Sounds Mashup', dur: '1:45' },
   { id: 'as0qt7yay-w', title: 'RAGA of OM ❤️ | Anirudh X Sai Abhyankar | Zen Sounds', dur: '2:01' },
@@ -121,8 +174,6 @@ export const creations = [
   { id: 'P1mWD48XV98', title: 'Yennai Maatrum Kadhale x Enakena Yaarum Illaye | Anirudh Cover Mashup', dur: '3:06' },
 ]
 
-// Recent Instagram posts shown on the Wix site (titles only; images are
-// expiring CDN links, so cards link out to the profile instead).
 export const instagramPosts = [
   { title: 'Nizhalilirundhu Velicham — SFX Timeline 🎧🎛️🎚️', kind: 'SFX breakdown' },
   { title: 'PHANTOM — SFX Timeline 🎧💥', kind: 'SFX breakdown' },
@@ -131,48 +182,40 @@ export const instagramPosts = [
   { title: 'SFX Breakdown of NAALAYA IYAKKUNAR ❤️', kind: 'SFX breakdown' },
 ]
 
-// DRAFT blog topics — the Wix Blogs section is currently empty.
+// The three blog topics Athreya approved. He posts rarely; article text
+// drafted for his review.
 export const blogs = [
   {
     title: 'How I Build an SFX Timeline, Scene by Scene',
-    excerpt: 'From silent picture lock to a living soundscape — the layers I add, and in what order.',
+    excerpt:
+      'From silent picture lock to a living soundscape — the layers I add, and in what order.',
     read: '5 min read',
-    draft: true,
+    body: [
+      'Every project starts the same way: I watch the locked cut in silence. Not once — a few times. I am listening for what the picture is already saying, and where it needs help to make the audience feel something.',
+      'Then I build in layers. First the ambience, the air of the place — a street in George Town should not sound like a street anywhere else. Next, Foley: footsteps, cloth, props, the small physical truths that sell a performance. Then the designed effects, the moments that need weight or surprise. Dialogue stays king throughout; if a layer fights the words, the layer loses.',
+      'The last pass is subtraction. A timeline is finished not when nothing more can be added, but when removing anything would make the scene feel emptier. That is the version I mix.',
+    ],
   },
   {
     title: 'Silence Is a Sound Too',
-    excerpt: 'Why the most powerful moment in a short film is often the one where everything drops out.',
+    excerpt:
+      'Why the most powerful moment in a short film is often the one where everything drops out.',
     read: '4 min read',
-    draft: true,
+    body: [
+      'New sound designers fill every second. Experienced ones know that the ear needs rest — and that a sudden drop into near-silence can make an audience lean forward harder than any impact effect.',
+      'In a thriller, silence before a reveal is not empty; it is loaded. The room tone thins, the ambience pulls back, and suddenly a single small sound — a breath, a latch, a distant vehicle — carries the whole scene.',
+      'When I design a scene, I mark the silences on the timeline just like I mark the effects. They are decisions, not gaps.',
+    ],
   },
   {
-    title: 'Re-designing the Ratsasan Trailer',
-    excerpt: 'What I kept, what I threw away, and how a re-design teaches you to hear a film again.',
+    title: 'Re-designing the Raatchasan Trailer',
+    excerpt:
+      'What I kept, what I threw away, and how a re-design teaches you to hear a film again.',
     read: '6 min read',
-    draft: true,
-  },
-]
-
-export const designs = [
-  {
-    id: 'cinematic',
-    label: 'A · Cinematic',
-    name: 'Cinematic Dark Studio',
-    pitch:
-      'Black, gold and film-poster cards. Feels like a mixing theatre — best if the clients he wants are filmmakers.',
-  },
-  {
-    id: 'editorial',
-    label: 'B · Editorial',
-    name: 'Clean Editorial Light',
-    pitch:
-      'Off-white, ink and one accent, lots of air. Agency-clean — best for ads, corporate and first-time clients who book online.',
-  },
-  {
-    id: 'creator',
-    label: 'C · Creator',
-    name: 'Neon Waveform Creator',
-    pitch:
-      'Dark navy, electric cyan/pink, animated waveform. Social-first — best if Instagram/YouTube discovery is the growth engine.',
+    body: [
+      'A sound re-design is my favourite exercise, and the Raatchasan trailer re-design is my showreel for a reason. You take a piece of film everyone knows, mute it, and rebuild its entire sonic world from zero.',
+      'The discipline is in the choices. Keep the dread, but find it in different places: in textures instead of stingers, in space instead of volume. Every effect has to earn its place against a picture that was cut for a completely different soundtrack.',
+      'It is also the fastest way I know to show a director how I think. Two minutes of re-design says more about my ears than any list of credits.',
+    ],
   },
 ]

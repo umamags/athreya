@@ -1,22 +1,26 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   artist,
+  about,
+  audiences,
+  languages,
   services,
-  portfolio,
+  formats,
+  flagship,
+  moreWork,
   playlistVideos,
   creations,
   instagramPosts,
   blogs,
-  designs,
 } from './data.js'
 
 const NAV = [
+  ['about', 'About'],
   ['services', 'Service List'],
   ['portfolio', 'Portfolio'],
   ['videos', 'Video Gallery'],
   ['instagram', 'Instagram'],
   ['blogs', 'Blogs'],
-  ['book', 'Book Online'],
 ]
 
 function Waveform({ bars = 48 }) {
@@ -54,43 +58,36 @@ function BookingForm() {
     name: '',
     contact: '',
     service: services[0].title,
-    projectType: 'Short film',
+    format: formats[0],
+    duration: '',
     date: '',
-    budget: '',
     notes: '',
   })
-  const [sent, setSent] = useState(false)
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
+
+  const message = [
+    `Hi Aatreya, I'm ${form.name || '…'}.`,
+    `I'd like to book: ${form.service}.`,
+    `Project type: ${form.format}.`,
+    form.duration ? `Project duration: ${form.duration}.` : null,
+    form.date ? `Needed by: ${form.date}.` : null,
+    form.contact ? `Reach me at: ${form.contact}.` : null,
+    form.notes ? `About the project: ${form.notes}` : null,
+  ]
+    .filter(Boolean)
+    .join('\n')
 
   const submit = (e) => {
     e.preventDefault()
-    // No backend yet: this is a design mock. Wire to email / WhatsApp /
-    // a PHP endpoint once Athreya confirms how he wants enquiries.
-    setSent(true)
-  }
-
-  if (sent) {
-    return (
-      <div className="book-card book-done">
-        <h3>Enquiry ready ✓</h3>
-        <p>
-          {form.name || 'Friend'}, your {form.service.toLowerCase()} enquiry for a{' '}
-          {form.projectType.toLowerCase()}
-          {form.date ? ` (needed by ${form.date})` : ''} is captured in this mock.
-        </p>
-        <p className="muted">
-          Next step: connect this form to Athreya's email or WhatsApp so enquiries
-          actually reach him — one of the questions for him.
-        </p>
-        <button className="btn ghost" onClick={() => setSent(false)}>
-          Send another
-        </button>
-      </div>
+    window.open(
+      `${artist.whatsapp}?text=${encodeURIComponent(message)}`,
+      '_blank',
+      'noopener',
     )
   }
 
   return (
-    <form className="book-card" onSubmit={submit}>
+    <form className="book-card glow" onSubmit={submit}>
       <div className="field-row">
         <label>
           Your name
@@ -108,28 +105,31 @@ function BookingForm() {
             {services.map((s) => (
               <option key={s.id}>{s.title}</option>
             ))}
-            <option>Something else</option>
+            <option>Complete sound post-production</option>
           </select>
         </label>
         <label>
           Project type
-          <select value={form.projectType} onChange={set('projectType')}>
-            {['Short film', 'Feature film', 'Trailer / teaser', 'Ad / promo', 'Web series', 'Music / mashup', 'Other'].map(
-              (t) => (
-                <option key={t}>{t}</option>
-              ),
-            )}
+          <select value={form.format} onChange={set('format')}>
+            {formats.map((f) => (
+              <option key={f}>{f}</option>
+            ))}
+            <option>Other</option>
           </select>
         </label>
       </div>
       <div className="field-row">
         <label>
-          Needed by
-          <input type="date" value={form.date} onChange={set('date')} />
+          Project duration
+          <input
+            value={form.duration}
+            onChange={set('duration')}
+            placeholder="e.g. 18-min short film"
+          />
         </label>
         <label>
-          Budget range (optional)
-          <input value={form.budget} onChange={set('budget')} placeholder="e.g. ₹15k–25k" />
+          Needed by
+          <input type="date" value={form.date} onChange={set('date')} />
         </label>
       </div>
       <label>
@@ -138,16 +138,22 @@ function BookingForm() {
           rows="4"
           value={form.notes}
           onChange={set('notes')}
-          placeholder="Runtime, genre, picture-lock status, reference films for the sound you want…"
+          placeholder="Genre, picture-lock status, language, reference films for the sound you want…"
         />
       </label>
+      <p className="quote-note">
+        💬 Quotes are based on the <strong>duration of the work and the workload</strong> —
+        share both above and I’ll reply with a quote and availability. No time slots, no
+        obligation.
+      </p>
       <button className="btn primary big" type="submit">
-        Book Online →
+        Book Online — send via WhatsApp →
       </button>
       <p className="muted small">
-        Design mock — no data is sent yet. Prefer Instagram?{' '}
+        The form opens WhatsApp with your enquiry pre-filled. Prefer another way?{' '}
+        <a href={artist.phoneHref}>Call {artist.phoneDisplay}</a> ·{' '}
         <a href={artist.instagramUrl} target="_blank" rel="noreferrer">
-          @{artist.instagram}
+          Instagram @{artist.instagram}
         </a>
       </p>
     </form>
@@ -155,45 +161,30 @@ function BookingForm() {
 }
 
 export default function App() {
-  const [design, setDesign] = useState(
-    () => localStorage.getItem('athreya-design') || 'cinematic',
-  )
   const [menuOpen, setMenuOpen] = useState(false)
-  const [filter, setFilter] = useState('All')
 
+  // Neon glow that follows the mouse across every card/box.
   useEffect(() => {
-    document.documentElement.dataset.design = design
-    localStorage.setItem('athreya-design', design)
-  }, [design])
-
-  const tags = ['All', ...new Set(portfolio.map((p) => p.tag))]
-  const shown = filter === 'All' ? portfolio : portfolio.filter((p) => p.tag === filter)
-  const active = designs.find((d) => d.id === design)
+    const onMove = (e) => {
+      const el = e.target.closest?.('.glow')
+      if (!el) return
+      const r = el.getBoundingClientRect()
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`)
+      el.style.setProperty('--my', `${e.clientY - r.top}px`)
+    }
+    document.addEventListener('pointermove', onMove)
+    return () => document.removeEventListener('pointermove', onMove)
+  }, [])
 
   return (
     <div className="page">
-      {/* Design-concept switcher — for review only, remove before launch */}
-      <div className="concept-bar">
-        <span className="concept-label">Design concepts:</span>
-        {designs.map((d) => (
-          <button
-            key={d.id}
-            className={d.id === design ? 'concept-btn on' : 'concept-btn'}
-            onClick={() => setDesign(d.id)}
-          >
-            {d.label}
-          </button>
-        ))}
-        <span className="concept-pitch">{active.pitch}</span>
-      </div>
-
       <header className="site-header">
         <a className="brand" href="#top">
           <span className="brand-mark" aria-hidden="true">
             <i /><i /><i /><i /><i />
           </span>
           <span>
-            Aatreya <em>Sounds</em>
+            Sounds by <em>Aatreya</em>
           </span>
         </a>
         <button
@@ -218,15 +209,18 @@ export default function App() {
       <main id="top">
         {/* HERO */}
         <section className="hero">
-          <p className="kicker">Sound Design · Sound Editing · {artist.city}</p>
+          <p className="kicker">
+            {artist.role} · {artist.city}
+          </p>
           <h1>
             Expressions
             <br />
             Through <span className="accent">Sound</span>
           </h1>
           <p className="hero-sub">
-            {artist.subTagline}. {artist.line} Short films, trailers and sonic
-            worlds by {artist.name} — IRAA 2025 finalist.
+            {artist.subTagline}. I’m {artist.name} — I design and edit sound that
+            makes stories breathe, for directors, production houses, producers, ad
+            agencies and YouTubers.
           </p>
           <Waveform />
           <div className="hero-ctas">
@@ -238,11 +232,41 @@ export default function App() {
             </a>
           </div>
           <ul className="hero-stats">
-            <li><strong>{portfolio.length}+</strong><span>projects &amp; nominations</span></li>
-            <li><strong>{playlistVideos.length}</strong><span>portfolio films on YouTube</span></li>
-            <li><strong>IRAA 2025</strong><span>finalist</span></li>
-            <li><strong>@{artist.instagram}</strong><span>SFX breakdowns weekly</span></li>
+            <li><strong>3+ years</strong><span>sound post-production</span></li>
+            <li><strong>IRAA 2025</strong><span>finalist — Rajathe</span></li>
+            <li><strong>{playlistVideos.length} films</strong><span>portfolio on YouTube</span></li>
+            <li><strong>@{artist.instagram}</strong><span>SFX breakdowns</span></li>
           </ul>
+        </section>
+
+        {/* ABOUT */}
+        <section id="about" className="section alt">
+          <div className="about-layout">
+            <figure className="about-photo glow">
+              <img src={artist.portrait} alt={`${artist.name}, ${artist.role}`} />
+              <figcaption>
+                {artist.name} · {artist.role}
+              </figcaption>
+            </figure>
+            <div>
+              <SectionHead kicker="About" title="Sound is what makes an audience feel" />
+              {about.map((p) => (
+                <p key={p.slice(0, 24)} className="about-p">{p}</p>
+              ))}
+              <div className="award-card glow">
+                <span className="award-icon" aria-hidden="true">🏆</span>
+                <span>
+                  <strong>{artist.award.title}</strong>
+                  <span>{artist.award.detail}</span>
+                </span>
+              </div>
+              <p className="about-meta">
+                <strong>I work with:</strong> {audiences.join(' · ')}
+                <br />
+                <strong>Languages:</strong> {languages}
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* SERVICES */}
@@ -250,11 +274,11 @@ export default function App() {
           <SectionHead
             kicker="Service List"
             title="What I can do for your film"
-            sub="Draft list inferred from project credits — scope and pricing to be confirmed with Athreya."
+            sub="Three crafts, one goal — a soundscape your audience feels. Hover a card; that glow is how a good mix should feel."
           />
           <div className="grid services-grid">
             {services.map((s) => (
-              <article key={s.id} className="card service-card">
+              <article key={s.id} className="card service-card glow">
                 <div className="service-icon" aria-hidden="true">{s.icon}</div>
                 <h3>{s.title}</h3>
                 <p>{s.blurb}</p>
@@ -269,66 +293,96 @@ export default function App() {
               </article>
             ))}
           </div>
+          <div className="formats-row">
+            <span className="formats-label">For</span>
+            {formats.map((f) => (
+              <span key={f} className="chip static">{f}</span>
+            ))}
+          </div>
+          <p className="muted service-note">
+            Quotes are based on the duration of the work and the workload. Please note:
+            I don’t take enquiries for musical sound design — my craft is the sound of
+            the story itself.
+          </p>
         </section>
 
         {/* PORTFOLIO */}
         <section id="portfolio" className="section alt">
           <SectionHead
             kicker="Portfolio & Nominations"
-            title="Stories that breathe"
-            sub="Real credits from the current site. Posters/photos to be supplied by Athreya — typographic cards for now."
+            title="Top projects"
+            sub="The six works I’d show you first — tap a poster to watch."
           />
-          <div className="filters">
-            {tags.map((t) => (
-              <button
-                key={t}
-                className={t === filter ? 'chip on' : 'chip'}
-                onClick={() => setFilter(t)}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
           <div className="grid portfolio-grid">
-            {shown.map((p) => (
-              <article key={p.title} className="card poster-card">
-                <div className="poster">
-                  <span className="poster-tag">{p.tag}</span>
-                  <span className="poster-title">{p.title}</span>
-                  <Waveform bars={24} />
-                </div>
-                <div className="poster-meta">
-                  <strong>{p.role}</strong>
+            {flagship.map((p) => (
+              <a
+                key={p.title}
+                className="card poster-card glow"
+                href={p.url}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span className="poster">
+                  <img src={p.poster} alt={`${p.title} poster`} loading="lazy" />
+                  <span className="play" aria-hidden="true">▶</span>
+                </span>
+                <span className="poster-meta">
+                  <strong>{p.title}</strong>
+                  <span className="poster-role">{p.role}</span>
                   <span>{p.note}</span>
-                </div>
-              </article>
+                </span>
+              </a>
             ))}
           </div>
+          <h3 className="subhead">More work</h3>
+          <ul className="more-work">
+            {moreWork.map((p) => (
+              <li key={p.title} className="glow">
+                <strong>{p.title}</strong>
+                <span>{p.note}</span>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* VIDEO GALLERY */}
         <section id="videos" className="section">
           <SectionHead
             kicker="Video Gallery"
-            title="Sound Design Showreel"
-            sub="The full “My Sound Design Portfolio” playlist, playable right here."
+            title="Showreel & portfolio films"
+            sub="My showreel is the Raatchasan trailer sound re-design — rebuilding a known film’s entire sonic world from silence."
           />
           <div className="video-layout">
-            <div className="video-embed">
-              <iframe
-                title="My Sound Design Portfolio — YouTube playlist"
-                src={`https://www.youtube.com/embed/videoseries?list=${artist.youtubePlaylistId}`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                loading="lazy"
-              />
+            <div>
+              <a
+                className="showreel-card glow"
+                href={artist.youtubePlaylistUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <img src={artist.showreelStill} alt="Raatchasan sound re-design still" />
+                <span className="showreel-label">
+                  <span className="play big" aria-hidden="true">▶</span>
+                  <strong>Raatchasan — Sound Re-Design</strong>
+                  <span>My showreel · in the portfolio playlist</span>
+                </span>
+              </a>
+              <div className="video-embed">
+                <iframe
+                  title="My Sound Design Portfolio — YouTube playlist"
+                  src={`https://www.youtube.com/embed/videoseries?list=${artist.youtubePlaylistId}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
               <a className="card-link" href={artist.youtubePlaylistUrl} target="_blank" rel="noreferrer">
-                Open the playlist on YouTube ↗
+                Open the full playlist on YouTube ↗
               </a>
             </div>
             <ol className="playlist">
               {playlistVideos.map((v, i) => (
-                <li key={v}>
+                <li key={v} className="glow">
                   <span className="pl-num">{String(i + 1).padStart(2, '0')}</span>
                   <span>{v}</span>
                 </li>
@@ -336,12 +390,16 @@ export default function App() {
             </ol>
           </div>
 
-          <h3 className="subhead">YouTube Creations — Zen Sounds</h3>
+          <h3 className="subhead">ZEN SOUNDS — YouTube Creations</h3>
+          <p className="section-sub zen-sub">
+            My creative playground on YouTube: sound re-designs, BGM mashups and voice
+            covers.
+          </p>
           <div className="grid creations-grid">
             {creations.map((c) => (
               <a
                 key={c.id}
-                className="card creation-card"
+                className="card creation-card glow"
                 href={`https://www.youtube.com/watch?v=${c.id}`}
                 target="_blank"
                 rel="noreferrer"
@@ -366,27 +424,39 @@ export default function App() {
           <SectionHead
             kicker="Instagram"
             title={`Follow @${artist.instagram}`}
-            sub="SFX timelines and breakdowns from the studio. Live feed embedding needs Athreya's go-ahead — cards link to the profile for now."
+            sub="SFX timelines and breakdowns from the studio, straight from the feed."
           />
-          <div className="grid insta-grid">
-            {instagramPosts.map((p) => (
-              <a
-                key={p.title}
-                className="card insta-card"
-                href={artist.instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span className="insta-kind">{p.kind}</span>
-                <span className="insta-title">{p.title}</span>
-                <span className="card-link">View on Instagram ↗</span>
+          <div className="insta-layout">
+            <div className="insta-embed glow">
+              <iframe
+                title={`Instagram feed — @${artist.instagram}`}
+                src={`https://www.instagram.com/${artist.instagram}/embed`}
+                loading="lazy"
+              />
+              <a className="card-link" href={artist.instagramUrl} target="_blank" rel="noreferrer">
+                Open @{artist.instagram} on Instagram ↗
               </a>
-            ))}
-            <a className="card insta-card insta-cta" href={artist.instagramUrl} target="_blank" rel="noreferrer">
-              <span className="insta-title">@{artist.instagram}</span>
-              <span>New breakdowns every week 🎧</span>
-              <span className="btn primary">Follow</span>
-            </a>
+            </div>
+            <div className="grid insta-grid">
+              {instagramPosts.map((p) => (
+                <a
+                  key={p.title}
+                  className="card insta-card glow"
+                  href={artist.instagramUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span className="insta-kind">{p.kind}</span>
+                  <span className="insta-title">{p.title}</span>
+                  <span className="card-link">View on Instagram ↗</span>
+                </a>
+              ))}
+              <a className="card insta-card insta-cta glow" href={artist.instagramUrl} target="_blank" rel="noreferrer">
+                <span className="insta-title">@{artist.instagram}</span>
+                <span>New breakdowns from every project 🎧</span>
+                <span className="btn primary">Follow</span>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -395,16 +465,21 @@ export default function App() {
           <SectionHead
             kicker="Blogs"
             title="Notes from the studio"
-            sub="The current Blogs section is empty — these are starter topics for Athreya to approve or replace."
+            sub="I post rarely, and only when there’s something worth hearing. Tap a note to read it."
           />
           <div className="grid blogs-grid">
             {blogs.map((b) => (
-              <article key={b.title} className="card blog-card">
-                <p className="kicker">{b.read} · draft</p>
-                <h3>{b.title}</h3>
-                <p>{b.excerpt}</p>
-                <span className="card-link">Read →</span>
-              </article>
+              <details key={b.title} className="card blog-card glow">
+                <summary>
+                  <p className="kicker">{b.read}</p>
+                  <h3>{b.title}</h3>
+                  <p>{b.excerpt}</p>
+                  <span className="card-link">Read →</span>
+                </summary>
+                {b.body.map((para) => (
+                  <p key={para.slice(0, 24)} className="blog-body">{para}</p>
+                ))}
+              </details>
             ))}
           </div>
         </section>
@@ -416,14 +491,25 @@ export default function App() {
               <SectionHead
                 kicker="Book Online"
                 title="Tell me about your film"
-                sub="Share the project, the deadline and the sound in your head. I'll reply with availability and a quote."
+                sub="Share the project, its duration and your deadline. I’ll reply with a quote based on the duration and workload, plus my availability."
               />
               <ul className="book-points">
-                <li>🎬 Short films, trailers, ads &amp; promos</li>
+                <li>🎬 Short &amp; feature films, web series, trailers, promos, ads</li>
                 <li>🎧 Remote-friendly — send picture lock, get mixes back</li>
+                <li>🗣️ Tamil first; all Indian languages &amp; English welcome</li>
                 <li>📍 Based in {artist.city}</li>
-                <li>📸 Faster on Instagram: @{artist.instagram}</li>
               </ul>
+              <div className="contact-buttons">
+                <a className="btn primary" href={artist.whatsapp} target="_blank" rel="noreferrer">
+                  WhatsApp me
+                </a>
+                <a className="btn ghost" href={artist.phoneHref}>
+                  Call {artist.phoneDisplay}
+                </a>
+                <a className="btn ghost" href={artist.instagramUrl} target="_blank" rel="noreferrer">
+                  Instagram DM
+                </a>
+              </div>
             </div>
             <BookingForm />
           </div>
@@ -439,11 +525,11 @@ export default function App() {
           {' · '}
           <a href={artist.youtubePlaylistUrl} target="_blank" rel="noreferrer">YouTube portfolio</a>
           {' · '}
-          <a href={artist.wixUrl} target="_blank" rel="noreferrer">Current Wix site</a>
+          <a href={artist.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a>
+          {' · '}
+          <a href={artist.phoneHref}>{artist.phoneDisplay}</a>
         </p>
-        <p className="muted small">
-          Concept {active.label} — {active.name}. Switch designs in the bar at the top.
-        </p>
+        <p className="muted small">© {new Date().getFullYear()} {artist.name} · ZEN SOUNDS on YouTube</p>
       </footer>
     </div>
   )
